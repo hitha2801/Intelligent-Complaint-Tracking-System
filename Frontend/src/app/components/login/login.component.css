@@ -1,0 +1,127 @@
+/* Page background */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, #fde2e4, #f8bbd0);
+}
+
+/* Card */
+.auth-card {
+  width: 420px;
+  background: rgba(236, 201, 220, 0.92);
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 15px 35px rgba(216, 27, 96, 0.25);
+}
+
+/* Headings */
+.auth-card h2 {
+  color: #c2185b;
+  font-weight: bold;
+}
+
+/* Labels */
+.auth-card label {
+  color: #880e4f;
+  font-weight: 600;
+}
+
+/* Inputs */
+.auth-card input {
+  border-radius: 8px;
+  border: 1px solid #f48fb1;
+}
+
+.auth-card input:focus {
+  border-color: #ec407a;
+  box-shadow: 0 0 0 0.2rem rgba(236, 64, 122, 0.25);
+}
+
+/* Login Button */
+.auth-card .btn {
+  background: linear-gradient(90deg, #ec407a, #d81b60);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+}
+
+.auth-card .btn:hover {
+  background: linear-gradient(90deg, #d81b60, #ad1457);
+}
+
+/* Links */
+.auth-card a {
+  color: #c2185b;
+  font-weight: 600;
+}
+
+/* Fade + Slide animation */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Apply animation to login card */
+.auth-card {
+  animation: fadeSlideUp 0.7s ease-out forwards;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.valid-icon {
+  position: absolute;
+  right: 12px;
+  top: 38px;
+  color: #28a745;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.is-valid {
+  border-color: #28a745 !important;
+}
+
+.is-invalid {
+  border-color: #dc3545 !important;
+}
+
+/* Header */
+.auth-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 30px;
+  color: #f472cd;
+}
+
+/* Logo */
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* Home button - PINK */
+.auth-header .btn {
+  border: 2px solid #ff5fa2;
+  color: #ff5fa2;
+  font-weight: 600;
+}
+
+.auth-header .btn:hover {
+  background: #ff5fa2;
+  color: #fff;
+}
+

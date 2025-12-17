@@ -1,0 +1,114 @@
+<div class="dashboard-container">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h3 class="logo">ICTS</h3>
+
+    <ul class="menu">
+      <li [class.active]="activeSection === 'view'" (click)="showSection('view')">
+        📋 View My Complaints
+      </li>
+      <li [class.active]="activeSection === 'file'" (click)="showSection('file')">
+        📝 File New Complaint
+      </li>
+      <li (click)="logout()">🚪 Logout</li>
+    </ul>
+  </div>
+
+  <!-- Dashboard Content -->
+  <div class="content">
+
+    <!-- WELCOME HEADER -->
+    <div class="header">
+      <h2>Welcome, {{ userName }}</h2>
+      <p class="text-muted">Manage your complaints easily</p>
+    </div>
+
+    <!-- SECTION 1: VIEW COMPLAINTS -->
+    <div *ngIf="activeSection === 'view'" class="section">
+      <h4 class="section-title">📋 My Complaints</h4>
+
+      <!-- If no complaints -->
+      <p *ngIf="complaints.length === 0" class="empty-msg">
+        No complaints filed yet.
+      </p>
+
+      <!-- Table of complaints -->
+      <table *ngIf="complaints.length > 0" class="table table-striped mt-3 shadow-sm">
+        <thead class="table-primary">
+          <tr>
+            <th>#</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Deadline</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of complaints; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ c.description }}</td>
+            <td>{{ c.category?.name }}</td>
+            <td>
+              <span class="badge" [ngClass]="c.priority.toLowerCase()">
+                {{ c.priority }}
+              </span>
+            </td>
+            <td>
+  <span class="badge"
+      [ngClass]="{
+        'bg-primary': c.status === 'CREATED',
+        'bg-warning text-dark': c.status === 'IN_PROGRESS',
+        'bg-success': c.status === 'RESOLVED'
+      }">
+  {{ c.status }}
+</span>
+
+</td>
+            <td>{{ c.deadline | date:'medium' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 2: FILE COMPLAINT -->
+    <div *ngIf="activeSection === 'file'" class="section">
+      <h4 class="section-title">📝 File New Complaint</h4>
+
+      <div class="form-box shadow-sm p-4 rounded">
+
+        <!-- Category -->
+        <label class="form-label fw-semibold mt-2">Category</label>
+        <select class="form-select" [(ngModel)]="complaint.categoryId">
+          <option value="">Select Category</option>
+          <option *ngFor="let c of categories" [value]="c.id">{{ c.name }}</option>
+        </select>
+
+        <!-- Priority -->
+        <label class="form-label fw-semibold mt-3">Priority</label>
+        <select class="form-select" [(ngModel)]="complaint.priority">
+          <option value="">Select Priority</option>
+          <option *ngFor="let p of priorityList">{{ p }}</option>
+        </select>
+
+        <!-- Description -->
+        <label class="form-label fw-semibold mt-3">Description</label>
+        <textarea class="form-control" rows="3"
+                  [(ngModel)]="complaint.description"
+                  placeholder="Describe your complaint"></textarea>
+
+        <!-- Submit -->
+        <button class="btn btn-success w-100 mt-3 fw-bold" (click)="submitComplaint()">
+          Submit Complaint
+        </button>
+
+
+
+      </div>
+      
+    </div>
+
+  </div>
+
+</div>

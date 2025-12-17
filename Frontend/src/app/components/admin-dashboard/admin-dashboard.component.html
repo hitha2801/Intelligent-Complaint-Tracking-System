@@ -1,0 +1,107 @@
+<div class="dashboard-container">
+
+  <!-- HEADER -->
+  <div class="header d-flex justify-content-between align-items-center mb-3">
+    <h3>ICTS - Admin Dashboard</h3>
+    <div>
+      Welcome, <b>{{ userName }}</b>
+      <button class="btn btn-sm btn-danger ms-3" (click)="logout()">Logout</button>
+    </div>
+  </div>
+<!-- ANALYTICS CARDS -->
+<div class="row mb-4">
+
+  <div class="col-md-3">
+    <div class="card stat-card total">
+      <h6>Total Complaints</h6>
+      <h2>{{ totalComplaints }}</h2>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card stat-card open">
+      <h6>Open</h6>
+      <h2>{{ openCount }}</h2>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+  <div class="card stat-card progress">
+    <h6>In Progress</h6>
+    <h2>{{inProgressCount}}</h2>
+  </div>
+</div>
+
+
+  <div class="col-md-3">
+    <div class="card stat-card resolved">
+      <h6>Resolved</h6>
+      <h2>{{ resolvedCount }}</h2>
+    </div>
+  </div>
+
+</div>
+
+  <!-- TABLE -->
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Assign Agent</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let c of complaints">
+            <td>{{ c.id }}</td>
+            <td>{{ c.user?.name }}</td>
+            <td>{{ c.category?.name }}</td>
+            <td>{{ c.priority }}</td>
+
+            <td>
+              <span class="badge"
+                [ngClass]="{
+                  'bg-primary': c.status === 'OPEN',
+                  'bg-warning': c.status === 'IN_PROGRESS',
+                  'bg-success': c.status === 'RESOLVED'
+                }">
+                {{ c.status }}
+              </span>
+            </td>
+
+            <!-- Agent Dropdown -->
+            <td>
+              <select class="form-select"
+                      [(ngModel)]="selectedAgent[c.id]">
+                <option value="">Select Agent</option>
+                <option *ngFor="let a of agents" [value]="a.id">
+                  {{ a.name }}
+                </option>
+              </select>
+            </td>
+
+            <!-- Assign Button -->
+            <td>
+              <button class="btn btn-sm btn-primary"
+                      (click)="assignAgent(c.id)"
+                      [disabled]="c.agent">
+                Assign
+              </button>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+</div>

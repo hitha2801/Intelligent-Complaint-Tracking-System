@@ -1,0 +1,100 @@
+<!-- HEADER -->
+<header class="auth-header">
+  <div class="logo">ICTS</div>
+  <button class="btn btn-outline-light" routerLink="/">Home</button>
+</header>
+
+<div class="auth-page">
+
+  <div class="auth-card card shadow-lg p-4">
+
+    <h2 class="text-center mb-4 fw-bold">Create Account</h2>
+
+    <form (ngSubmit)="registerUser()" #registerForm="ngForm">
+
+      <!-- Name -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Full Name</label>
+        <input type="text" class="form-control"
+               [(ngModel)]="user.name" name="name"
+               required minlength="3"
+               placeholder="Enter your name"
+               #name="ngModel">
+        <div class="text-danger small" *ngIf="name.invalid && name.touched">
+          Name must be at least 3 characters
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Email</label>
+        <input type="email" class="form-control"
+               [(ngModel)]="user.email" name="email"
+               required email
+               placeholder="yourname@gmail.com"
+               #email="ngModel">
+        <div class="text-danger small" *ngIf="email.invalid && email.touched">
+          Enter a valid email address
+        </div>
+      </div>
+
+      <!-- Mobile -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Mobile Number</label>
+        <input type="text" class="form-control"
+               [(ngModel)]="user.mobile" name="mobile"
+               pattern="^[0-9]{10}$"
+               placeholder="10-digit mobile number"
+               #mobile="ngModel">
+        <div class="text-danger small" *ngIf="mobile.invalid && mobile.touched">
+          Enter a valid 10-digit number
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Password</label>
+        <input type="password" class="form-control"
+               [(ngModel)]="user.password" name="password"
+               required minlength="6"
+               placeholder="At least 6 characters"
+               #password="ngModel">
+        <div class="text-danger small" *ngIf="password.invalid && password.touched">
+          Password must be at least 6 characters
+        </div>
+      </div>
+
+      <!-- Role -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Select Role</label>
+        <select class="form-select" [(ngModel)]="user.role" required name="role" #role="ngModel">
+          <option value="" disabled>Select</option>
+          <option value="USER">User</option>
+          <option value="AGENT">Agent</option>
+          <option value="ADMIN">Admin</option>
+        </select>
+        <div class="text-danger small" *ngIf="role.invalid && role.touched">
+          Please select a role
+        </div>
+      </div>
+<div class="success-check" *ngIf="showSuccess">
+  <div class="checkmark"></div>
+</div>
+
+      <button
+  class="btn btn-primary w-100 mt-3"
+  [disabled]="!isFormValid()"
+  (click)="registerUser()">
+  Register
+</button>
+
+
+    </form>
+
+    <p class="text-center mt-3">
+      Already have an account?
+      <a routerLink="/login" class="fw-semibold">Login here</a>
+    </p>
+
+  </div>
+</div>

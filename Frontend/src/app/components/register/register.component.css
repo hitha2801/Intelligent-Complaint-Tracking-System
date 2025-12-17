@@ -1,0 +1,110 @@
+/* Page background */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, #e1bee7, #ce93d8);
+}
+
+/* Card */
+.auth-card {
+  width: 420px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 15px 35px rgba(68, 21, 89, 0.25);
+}
+
+/* Headings */
+.auth-card h2 {
+  color: #6a1b9a;
+  font-weight: bold;
+}
+
+/* Labels */
+.auth-card label {
+  color: #4a148c;
+  font-weight: 600;
+}
+
+/* Inputs */
+.auth-card input,
+.auth-card select {
+  border-radius: 8px;
+  border: 1px solid #ba68c8;
+}
+
+.auth-card input:focus,
+.auth-card select:focus {
+  border-color: #8e24aa;
+  box-shadow: 0 0 0 0.2rem rgba(142, 36, 170, 0.25);
+}
+
+/* Register Button */
+.auth-card .btn {
+  background: linear-gradient(90deg, #8e24aa, #6a1b9a);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+}
+
+.auth-card .btn:hover {
+  background: linear-gradient(90deg, #6a1b9a, #4a148c);
+}
+
+/* Links */
+.auth-card a {
+  color: #6a1b9a;
+  font-weight: 600;
+}
+
+/* Fade + Slide animation */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Apply animation to register card */
+.auth-card {
+  animation: fadeSlideUp 0.7s ease-out forwards;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+/* Header */
+.auth-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 30px;
+  color: #8d62f3;
+}
+
+/* Logo */
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* Home button - PURPLE */
+.auth-header .btn {
+  border: 2px solid #8e44ad;
+  color: #8e44ad;
+  font-weight: 600;
+}
+
+.auth-header .btn:hover {
+  background: #8e44ad;
+  color: #fff;
+}

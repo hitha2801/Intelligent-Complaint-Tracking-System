@@ -1,0 +1,57 @@
+<div class="container d-flex justify-content-center align-items-center vh-100">
+  <div class="card shadow-lg p-4 complaint-card" style="width: 420px;">
+
+    <h3 class="text-center mb-4 fw-bold text-primary">
+      File a Complaint
+    </h3>
+    
+
+    <!-- Category -->
+    <div class="mb-3">
+      <label class="form-label">Category</label>
+      <select class="form-select"
+              [(ngModel)]="complaint.categoryId">
+        <option value="">Select Category</option>
+        <option *ngFor="let cat of categories"
+                [value]="cat.id">
+          {{ cat.name }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Priority -->
+    <div class="mb-3">
+      <label class="form-label">Priority</label>
+      <select class="form-select"
+              [(ngModel)]="complaint.priority">
+        <option value="">Select Priority</option>
+        <option *ngFor="let p of priorities">
+          {{ p }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Description -->
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea class="form-control"
+                rows="4"
+                [(ngModel)]="complaint.description"
+                placeholder="Describe your issue"></textarea>
+    </div>
+
+    <!-- Buttons -->
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary w-100"
+              (click)="submitComplaint()">
+        Submit
+      </button>
+
+      <button class="btn btn-outline-secondary w-100"
+              routerLink="/user-dashboard">
+        Cancel
+      </button>
+    </div>
+
+  </div>
+</div>

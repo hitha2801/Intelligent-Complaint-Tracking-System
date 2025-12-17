@@ -1,0 +1,62 @@
+<!-- HEADER -->
+<header class="auth-header">
+  <div class="logo">ICTS</div>
+  <button class="btn btn-outline-light" routerLink="/">Home</button>
+</header>
+
+<div class="auth-page">
+
+  <div class="auth-card card shadow-lg p-4">
+
+    <h2 class="text-center mb-4 fw-bold">Login</h2>
+
+    <form (ngSubmit)="loginUser()" #loginForm="ngForm">
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Email</label>
+        <input type="email" class="form-control"
+               [(ngModel)]="email" name="email"
+               required email placeholder="Enter email"
+               #emailCtrl="ngModel">
+        <div class="text-danger small" *ngIf="emailCtrl.invalid && emailCtrl.touched">
+          Enter a valid email address
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Password</label>
+        <input type="password" class="form-control"
+               [(ngModel)]="password" name="password"
+               required minlength="6"
+               placeholder="Enter password"
+               #passCtrl="ngModel">
+        <div class="text-danger small" *ngIf="passCtrl.invalid && passCtrl.touched">
+          Password must be at least 6 characters
+        </div>
+      </div>
+
+      <!-- Error -->
+      <div *ngIf="errorMessage" class="alert alert-danger py-2 text-center">
+        {{ errorMessage }}
+      </div>
+
+      <button
+  class="btn btn-primary w-100 mt-3"
+  [disabled]="!isLoginFormValid()"
+  (click)="loginUser()">
+  Login
+</button>
+
+
+    </form>
+
+    <p class="text-center mt-3">
+      Don’t have an account?
+      <a routerLink="/register" class="fw-semibold">Register here</a>
+    </p>
+
+  </div>
+
+</div>
